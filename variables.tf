@@ -6,12 +6,17 @@ Required:
 Optional:
     - comment
     - tags
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
     name    = string
     comment = optional(string)
     tags    = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
